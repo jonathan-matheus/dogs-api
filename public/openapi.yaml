@@ -1,0 +1,148 @@
+openapi: 3.0.3
+info:
+  title: Dogs API
+  version: 1.0.0
+  description: API para cadastro e consulta de cães
+servers:
+  - url: /
+    description: Base URL
+paths:
+  /api/dogs:
+    get:
+      tags:
+        - Dogs
+      summary: Lista todos os cães
+      responses:
+        "200":
+          description: Lista de cães
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Dog"
+    post:
+      tags:
+        - Dogs
+      summary: Cria um novo cão
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/DogInput"
+      responses:
+        "200":
+          description: Cão criado
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Dog"
+  /api/dogs/{id}:
+    get:
+      tags:
+        - Dogs
+      summary: Busca um cão por ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Cão encontrado
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Dog"
+        "404":
+          description: Cão não encontrado
+    put:
+      tags:
+        - Dogs
+      summary: Atualiza um cão
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/DogInput"
+      responses:
+        "200":
+          description: Cão atualizado
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Dog"
+        "404":
+          description: Cão não encontrado
+    delete:
+      tags:
+        - Dogs
+      summary: Remove um cão
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Cão removido
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: Dog deleted successfully
+        "404":
+          description: Cão não encontrado
+components:
+  schemas:
+    Dog:
+      type: object
+      required:
+        - id
+        - raca
+        - nome
+        - created_at
+        - updated_at
+      properties:
+        id:
+          type: integer
+          example: 1
+        raca:
+          type: string
+          example: Labrador
+        nome:
+          type: string
+          example: Rex
+        created_at:
+          type: string
+          format: date-time
+          example: 2026-02-25T10:00:00Z
+        updated_at:
+          type: string
+          format: date-time
+          example: 2026-02-25T10:00:00Z
+    DogInput:
+      type: object
+      required:
+        - raca
+        - nome
+      properties:
+        raca:
+          type: string
+          example: Labrador
+        nome:
+          type: string
+          example: Rex
